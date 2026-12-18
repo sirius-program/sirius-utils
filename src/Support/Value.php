@@ -12,7 +12,11 @@ use SensitiveParameterValue;
 use Sirius\Utils\Exceptions\ConversionException;
 use Sirius\Utils\Exceptions\InvalidInputException;
 
-/** @template T */
+/**
+ * @template T
+ *
+ * @phpstan-consistent-constructor
+ */
 abstract readonly class Value implements \Stringable
 {
     private SensitiveParameterValue $original;
@@ -20,7 +24,7 @@ abstract readonly class Value implements \Stringable
     private SensitiveParameterValue $current;
 
     /** @param T $current */
-    final private function __construct(mixed $original, mixed $current)
+    protected function __construct(mixed $original, mixed $current)
     {
         $this->original = new SensitiveParameterValue($original);
         $this->current = new SensitiveParameterValue($current);
@@ -52,7 +56,12 @@ abstract readonly class Value implements \Stringable
     /** @param callable(T): mixed $transform */
     public function map(callable $transform): static
     {
-        return new static($this->getOriginal(), static::normalize($transform($this->value())));
+        return $this->withValue($transform($this->current->getValue()));
+    }
+
+    protected function withValue(mixed $value): static
+    {
+        return new static($this->getOriginal(), static::normalize($value));
     }
 
     public function reset(): static
@@ -104,7 +113,7 @@ abstract readonly class Value implements \Stringable
         }
 
         try {
-            return SiriusNumber::make($this->value());
+            return SiriusNumber::make($this->current->getValue());
         } catch (InvalidInputException $exception) {
             throw new ConversionException('Invalid decimal string.', previous: $exception);
         }
