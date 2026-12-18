@@ -70,6 +70,27 @@ Formatting keeps the underlying amount intact. Locale and currency arguments ove
 
 Indonesian spellout uses `nol` for zero and `koma` for the decimal separator across ICU versions. Currency amounts use major and minor units. Currency spellout supports USD and IDR in English and Indonesian. Run `php artisan vendor:publish --tag=sirius-utils-lang` to extend the translations. Missing words and amounts with more than two fractional places after rounding raise `ConversionException`.
 
+## Date and time helpers
+
+Use ISO dates, DateTimeInterface objects or Carbon. Explicit offsets and object timezones take priority over the Laravel timezone. Invalid dates and missing local times during daylight saving transitions raise `InvalidInputException`. Integers 1–12 represent calendar indices. Use `fromTimestamp()` for Unix seconds.
+
+```php
+use Sirius\Utils\Support\SiriusDateTime;
+
+$date = sDateTime('2024-02-29T23:45:12+07:00');
+$date->format('d/m/Y')->value(); // "29/02/2024"
+$date->toCarbon()->utc()->format('H:i'); // "16:45"
+SiriusDateTime::fromTimestamp(0, 'UTC')->toString(); // "1970-01-01 00:00:00"
+
+app()->setLocale('en');
+sDateTime(2)->toLongMonth()->value(); // "February"
+sDateTime(6)->toShortDay()->value(); // "Sat"
+SiriusDateTime::getAllMonths(format: 'MMM')[2]; // "Feb"
+SiriusDateTime::getAllDays(startingDay: SiriusDateTime::START_WITH_MONDAY)[7]; // "Sunday"
+```
+
+Formatting preserves the underlying immutable date. `toCarbon()` returns an independent mutable copy. Calendar lists accept ICU patterns and an optional formatter. Weekdays keep ISO keys 1–7 and start with Sunday by default.
+
 ## Local development
 
 Keep the package and documentation checkouts side by side as `sirius-utils/` and `sirius-utils-docs/`. Run `composer install` in each directory. The documentation project links the package through a Composer path repository. Keep the sibling directory available during builds and deployments.

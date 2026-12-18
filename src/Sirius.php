@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Sirius\Utils;
 
-use Carbon\CarbonImmutable;
 use Sirius\Utils\Support\SiriusArray;
 use Sirius\Utils\Support\SiriusDateTime;
 use Sirius\Utils\Support\SiriusNumber;
@@ -22,9 +21,9 @@ final class Sirius
         return SiriusNumber::make($data);
     }
 
-    public static function dateTime(mixed $data = new CarbonImmutable): SiriusDateTime
+    public static function dateTime(mixed $data = null): SiriusDateTime
     {
-        return SiriusDateTime::make($data);
+        return func_num_args() === 0 ? SiriusDateTime::now() : SiriusDateTime::make($data);
     }
 
     public static function array(mixed $data = []): SiriusArray

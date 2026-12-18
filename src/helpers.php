@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Carbon\CarbonImmutable;
 use Sirius\Utils\Input;
 use Sirius\Utils\Sirius;
 use Sirius\Utils\Support\SiriusArray;
@@ -32,9 +31,9 @@ if (!function_exists('sNumber')) {
 }
 
 if (!function_exists('sDateTime')) {
-    function sDateTime(mixed $data = new CarbonImmutable): SiriusDateTime
+    function sDateTime(mixed $data = null): SiriusDateTime
     {
-        return Sirius::dateTime($data);
+        return func_num_args() === 0 ? Sirius::dateTime() : Sirius::dateTime($data);
     }
 }
 

@@ -126,7 +126,7 @@ abstract readonly class Value implements \Stringable
         }
 
         try {
-            return SiriusDateTime::make($this->value());
+            return SiriusDateTime::make($this->current->getValue());
         } catch (InvalidInputException $exception) {
             throw new ConversionException('Invalid date string.', previous: $exception);
         }
