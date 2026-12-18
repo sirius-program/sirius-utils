@@ -1,32 +1,60 @@
-name: Package checks
+name: Sirius Utils CI
 
-on: [push, pull_request]
+on:
+    push:
+    pull_request:
+    workflow_dispatch:
 
 permissions:
-  contents: read
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        php: ['8.3', '8.4', '8.5']
-        laravel: ['12.*', '13.*']
-        phone: [false, true]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
-        with:
-          php-version: ${{ matrix.php }}
-          extensions: intl, mbstring, openssl
-          coverage: none
-          tools: composer:v2
-      - run: composer validate --strict
-      - run: composer require --dev --no-update "laravel/framework:${{ matrix.laravel }}"
-      - if: matrix.phone
-        run: composer require --dev --no-update 'giggsey/libphonenumber-for-php:^9.0'
-      - run: composer update --no-interaction --prefer-dist --no-progress
-      - run: composer test
+    test:
+        name: PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }} / phone ${{ matrix.phone }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        strategy:
+            fail-fast: false
+            matrix:
+                php: ['8.3', '8.4', '8.5']
+                laravel: ['12.*', '13.*']
+                phone: [false, true]
+
+        steps:
+            -   uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+                with:
+                    persist-credentials: false
+
+            -   uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+                with:
+                    php-version: ${{ matrix.php }}
+                    extensions: intl, mbstring, openssl, pdo_sqlite
+                    coverage: none
+                    tools: composer:v2
+
+            -   name: Install Aspell for Peck
+                run: sudo apt-get update && sudo apt-get install -y aspell aspell-en
+
+            -   name: Validate Composer metadata
+                run: composer validate --strict
+
+            -   name: Select Laravel and optional dependencies
+                run: |
+                    composer require --dev --no-update "laravel/framework:${{ matrix.laravel }}"
+                    if [[ "${{ matrix.phone }}" == "true" ]]; then
+                        composer require --dev --no-update 'giggsey/libphonenumber-for-php:^9.0'
+                    fi
+
+            -   name: Resolve dependencies
+                run: composer update --no-interaction --prefer-dist --no-progress
+
+            -   name: Verify phone dependency state
+                run: |
+                    php -r 'require "vendor/autoload.php"; exit(class_exists(\libphonenumber\PhoneNumberUtil::class) === ${{ matrix.phone }} ? 0 : 1);'
+
+            -   name: Run package checks
+                run: composer ci:check
