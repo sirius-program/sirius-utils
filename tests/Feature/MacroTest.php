@@ -23,7 +23,8 @@ it('wraps Laravel values when enabled and preserves existing macros', function (
         expect(str('Ada')->sirius())->toBeInstanceOf(SiriusString::class)
             ->and(str('Ada')->sirius()->value())->toBe('Ada')
             ->and(collect(['a' => 1])->sirius())->toBeInstanceOf(SiriusArray::class)
-            ->and(collect(['a' => 1])->sirius()->value())->toBe(['a' => 1]);
+            ->and(collect(['a' => 1])->sirius()->value())->toBe(['a' => 1])
+            ->and(collect([3 => null, 'a' => 1])->sirius()->sortKeysBy(['a', 3])->collect()->all())->toBe(['a' => 1, 3 => null]);
 
         expect(str('Ada Byron King')->toInitials())->toBeInstanceOf(Stringable::class)
             ->and(str('Ada Byron King')->toInitials()->toString())->toBe('AB')

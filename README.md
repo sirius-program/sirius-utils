@@ -91,6 +91,23 @@ SiriusDateTime::getAllDays(startingDay: SiriusDateTime::START_WITH_MONDAY)[7]; /
 
 Formatting preserves the underlying immutable date. `toCarbon()` returns an independent mutable copy. Calendar lists accept ICU patterns and an optional formatter. Weekdays keep ISO keys 1–7 and start with Sunday by default.
 
+## Array helpers
+
+`sortKeysBy()` and its alias `sortKeyByListOf()` select keys in the requested order. Missing and repeated keys are ignored. An empty list keeps the current array. Both helpers preserve numeric keys and null values.
+
+```php
+$row = sArray(['id' => 7, 'name' => 'Ayu', 'private' => true]);
+$public = $row->sortKeysBy(['name', 'id']);
+$public->toArr(); // ['name' => 'Ayu', 'id' => 7]
+$public->collect()->keys()->all(); // ['name', 'id']
+$public['name']; // "Ayu"
+count($public); // 2
+json_encode($public, JSON_THROW_ON_ERROR); // {"name":"Ayu","id":7}
+$public->reset()->toArr(); // Restores all three keys.
+```
+
+Use `foreach` or request an independent generator with `getIterator()`. Missing offsets return null. On the wrapper, `isset()` checks whether the key exists, including entries with null values. Assignments, appends and removals throw `LogicException`. Use `map()` to produce an updated wrapper.
+
 ## Local development
 
 Keep the package and documentation checkouts side by side as `sirius-utils/` and `sirius-utils-docs/`. Run `composer install` in each directory. The documentation project links the package through a Composer path repository. Keep the sibling directory available during builds and deployments.
@@ -101,7 +118,7 @@ Install the Intl, Mbstring and OpenSSL extensions. Run `composer test` in each p
 
 The package conflicts with `sirius-program/sirius-helpers` because the global helpers share names. Keep the old application available until migration is verified. Back up data and migrate encrypted fields in a controlled environment using the original keys and decoder before retiring it. Never log plaintext. Do not switch production workloads until the new helpers are implemented and tested.
 
-The encryption and encoding helpers use versioned authenticated ciphertext and unpadded Base64URL for arbitrary bytes. Decode old URLs with the legacy mapping before re-encoding. Review call sites for immutable chains and Laravel Stringable results from toStr(). toNumber() returns a native int or float. Native arrays from toArr() are planned for a later phase.
+The encryption and encoding helpers use versioned authenticated ciphertext and unpadded Base64URL for arbitrary bytes. Decode old URLs with the legacy mapping before re-encoding. Review call sites for immutable chains and Laravel Stringable results from toStr(). toNumber() returns a native int or float. toArr() returns a native PHP array.
 
 ## License
 
