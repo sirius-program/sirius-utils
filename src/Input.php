@@ -6,6 +6,7 @@ namespace Sirius\Utils;
 
 use DateTimeInterface;
 use SensitiveParameterValue;
+use Sirius\Utils\Support\InputSource;
 use Sirius\Utils\Support\SiriusArray;
 use Sirius\Utils\Support\SiriusDateTime;
 use Sirius\Utils\Support\SiriusNumber;
@@ -56,5 +57,40 @@ final readonly class Input
         }
 
         return $this->input instanceof SensitiveParameterValue ? Sirius::array($this->input->getValue()) : Sirius::array();
+    }
+
+    public function calculateDistanceInMeters(
+        float $latitudeFrom,
+        float $longitudeFrom,
+        float $latitudeTo,
+        float $longitudeTo,
+        float $earthRadius = 6371000,
+    ): float {
+        return Sirius::calculateDistanceInMeters($latitudeFrom, $longitudeFrom, $latitudeTo, $longitudeTo, $earthRadius);
+    }
+
+    public function setNullIfBlank(
+        mixed $data = InputSource::Bound,
+        bool $keepZero = false,
+        bool $keepEmptyArray = false,
+        bool $keepEmptyString = false,
+    ): mixed {
+        return Sirius::setNullIfBlank(
+            $data === InputSource::Bound ? $this->input?->getValue() : $data,
+            $keepZero,
+            $keepEmptyArray,
+            $keepEmptyString,
+        );
+    }
+
+    /** @return array<string, mixed> */
+    public function getCountry(string $countryCode): array
+    {
+        return Sirius::getCountry($countryCode);
+    }
+
+    public function forgetCountry(string $countryCode): bool
+    {
+        return Sirius::forgetCountry($countryCode);
     }
 }

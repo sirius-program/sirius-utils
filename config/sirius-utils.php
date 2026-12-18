@@ -11,7 +11,7 @@ return [
 
     'countries' => [
         'api_key' => env('REST_COUNTRIES_API_KEY'),
-        'timeout' => 10,
+        'timeout' => 10, // Seconds per attempt.
         'retries' => 2,
         // Cache successful lookups forever by default. A finite TTL is in seconds.
         'enabled' => true,

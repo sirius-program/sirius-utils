@@ -108,6 +108,32 @@ $public->reset()->toArr(); // Restores all three keys.
 
 Use `foreach` or request an independent generator with `getIterator()`. Missing offsets return null. On the wrapper, `isset()` checks whether the key exists, including entries with null values. Assignments, appends and removals throw `LogicException`. Use `map()` to produce an updated wrapper.
 
+## Sirius utilities
+
+Use the static class, the Laravel facade or `sirius()`. Distances are unrounded great-circle distances in meters. Coordinates must be finite and within latitude ±90 and longitude ±180. The radius defaults to 6,371,000 meters and must be positive and finite.
+
+```php
+use Sirius\Utils\Sirius;
+
+round(Sirius::calculateDistanceInMeters(0, 0, 0, 1), 2); // 111194.93
+Sirius::setNullIfBlank([0, '0', false, [' ', []]]); // [null, null, false, [null, null]]
+sirius([0, ''])->setNullIfBlank(keepZero: true); // [0, null]
+```
+
+Blank normalization preserves keys, booleans, objects and nonblank values. Set `keepZero`, `keepEmptyArray` or `keepEmptyString` to preserve numeric zero and "0", empty arrays or whitespace and empty strings respectively.
+
+### Country details
+
+Set `REST_COUNTRIES_API_KEY` server-side to use [REST Countries v5](https://restcountries.com/docs/countries). Requests use bearer authentication. Avoid logging authorization headers. The helper trims and uppercases alpha-2 and alpha-3 codes, then returns the matching record from `data.objects`. Invalid codes raise `InvalidInputException`. Missing credentials, connection errors, invalid responses and service errors raise `ExternalServiceException`.
+
+```php
+use Sirius\Utils\Sirius;
+
+$country = Sirius::getCountry('id');
+$country['names']['common']; // "Indonesia"
+Sirius::forgetCountry('ID'); // Removes sirius-country-ID
+```
+
 ## Local development
 
 Keep the package and documentation checkouts side by side as `sirius-utils/` and `sirius-utils-docs/`. Run `composer install` in each directory. The documentation project links the package through a Composer path repository. Keep the sibling directory available during builds and deployments.
@@ -143,4 +169,4 @@ Edit `config/sirius-utils.php` and `lang/vendor/sirius-utils/{locale}/messages.p
 | fallback_currency | USD | SIRIUS_UTILS_FALLBACK_CURRENCY |
 | countries.api_key | null | REST_COUNTRIES_API_KEY |
 
-Country lookup settings are reserved for a future helper. The default cache store and a null TTL are reserved for indefinite caching. The provider makes no external requests.
+Configure `countries` in the published file. Valid responses are cached under `sirius-country-{CODE}` indefinitely by default. Set `ttl` to a positive number of seconds, `store` to a Laravel cache store or `enabled` to false to bypass caching. Each attempt has a 10-second `timeout` by default. Set `retries` to 0–3 extra attempts for connection failures and HTTP 5xx errors (default 2). Registration makes no external requests.
