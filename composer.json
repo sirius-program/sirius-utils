@@ -43,6 +43,7 @@
         "giggsey/libphonenumber-for-php": "Optional dependency for phone number validation and formatting."
     },
     "autoload": {
+        "files": ["src/helpers.php"],
         "psr-4": {
             "Sirius\\Utils\\": "src/"
         }
