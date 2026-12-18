@@ -1,0 +1,98 @@
+{
+    "name": "sirius/utils",
+    "description": "Immutable data helpers for Laravel applications.",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Sirius: Code",
+            "role": "Author"
+        },
+        {
+            "name": "Fathul Husnan",
+            "role": "Contributor"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ext-intl": "*",
+        "ext-mbstring": "*",
+        "ext-openssl": "*",
+        "brick/math": "^0.14 || ^1.0",
+        "illuminate/cache": "^12.0 || ^13.0",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/encryption": "^12.0 || ^13.0",
+        "illuminate/http": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "nesbot/carbon": "^3.8",
+        "symfony/var-dumper": "^7.2 || ^8.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.9",
+        "laravel/pint": "^1.24",
+        "orchestra/testbench": "^10.11 || ^11.0",
+        "peckphp/peck": "^0.3.0",
+        "pestphp/pest": "^4.0",
+        "pestphp/pest-plugin-laravel": "^4.0",
+        "rector/rector": "^2.9"
+    },
+    "conflict": {
+        "sirius-program/sirius-helpers": "*"
+    },
+    "suggest": {
+        "giggsey/libphonenumber-for-php": "Optional dependency for phone number validation and formatting."
+    },
+    "autoload": {
+        "psr-4": {
+            "Sirius\\Utils\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Sirius\\Utils\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Sirius\\Utils\\SiriusServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "lint": [
+            "pint --parallel"
+        ],
+        "lint:check": [
+            "pint --parallel --test"
+        ],
+        "ci:check": [
+            "Composer\\Config::disableProcessTimeout",
+            "@test"
+        ],
+        "types:check": [
+            "phpstan analyse --memory-limit=2G"
+        ],
+        "typos:check": [
+            "peck"
+        ],
+        "typos": [
+            "peck --ignore-all"
+        ],
+        "refactor:check": [
+            "rector --dry-run"
+        ],
+        "refactor": [
+            "rector"
+        ],
+        "test": [
+            "@php test.php"
+        ]
+    }
+}
