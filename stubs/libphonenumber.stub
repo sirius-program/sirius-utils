@@ -1,0 +1,31 @@
+<?php
+
+// PHPStan declarations for the optional libphonenumber API. Never autoload this file.
+namespace libphonenumber;
+
+class NumberParseException extends \Exception {}
+
+enum PhoneNumberFormat: int
+{
+    case INTERNATIONAL = 1;
+    case NATIONAL = 2;
+}
+
+class PhoneNumber
+{
+    public function clearExtension(): static {}
+}
+
+class PhoneNumberUtil
+{
+    public static function getInstance(): self {}
+
+    /** @return list<string> */
+    public function getSupportedRegions(): array {}
+
+    public function parse(string $numberToParse, ?string $defaultRegion = null): PhoneNumber {}
+
+    public function isValidNumber(PhoneNumber $number): bool {}
+
+    public function format(PhoneNumber $number, PhoneNumberFormat $numberFormat): string {}
+}

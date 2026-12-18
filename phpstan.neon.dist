@@ -1,5 +1,6 @@
 includes:
     - vendor/larastan/larastan/extension.neon
+    - stubs/optional.php
 
 parameters:
     level: max

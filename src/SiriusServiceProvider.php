@@ -30,6 +30,12 @@ final class SiriusServiceProvider extends ServiceProvider
                 });
             }
 
+            if (!Stringable::hasMacro('toInitials')) {
+                Stringable::macro('toInitials', function (int $length = 2): Stringable {
+                    return Sirius::string($this->toString())->toInitials($length)->toStr();
+                });
+            }
+
             if (!Collection::hasMacro('sirius')) {
                 Collection::macro('sirius', function (): SiriusArray {
                     return Sirius::array($this->all());

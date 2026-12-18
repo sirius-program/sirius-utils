@@ -3,7 +3,10 @@
     "ignore": {
         "words": [
             "utils",
-            "str"
+            "str",
+            "libphonenumber",
+            "aes",
+            "plaintext"
         ],
         "paths": []
     }
