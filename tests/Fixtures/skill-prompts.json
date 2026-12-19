@@ -1,0 +1,32 @@
+[
+    {
+        "kind": "positive",
+        "prompt": "Show 12.05 in Indonesian words and IDR in a Laravel invoice resource.",
+        "expected": "Use sNumber with a decimal string, spell and toCurrency. Keep the underlying amount exact."
+    },
+    {
+        "kind": "positive",
+        "prompt": "Normalize 081234567890 for storage in our Laravel app.",
+        "expected": "Check the phone dependency and region before choosing sanitizePhoneNumber."
+    },
+    {
+        "kind": "negative",
+        "prompt": "Write a database index migration for the orders table.",
+        "expected": "Use Laravel migrations without invoking the skill."
+    },
+    {
+        "kind": "negative",
+        "prompt": "Add a responsive sidebar to the dashboard.",
+        "expected": "Use the application's UI conventions without invoking the skill."
+    },
+    {
+        "kind": "ambiguous",
+        "prompt": "Make the name URL friendly. Should we be able to get the original back?",
+        "expected": "Clarify slug versus reversible Base64URL."
+    },
+    {
+        "kind": "ambiguous",
+        "prompt": "Use Sirius Utils to calculate compound interest with toInterest().",
+        "expected": "Verify the API and explain that this method is unavailable. Ask for the compounding rules."
+    }
+]

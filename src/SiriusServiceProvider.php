@@ -7,6 +7,7 @@ namespace Sirius\Utils;
 use Illuminate\Support\Collection;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Stringable;
+use Sirius\Utils\Commands\SkillCommand;
 use Sirius\Utils\Support\SiriusArray;
 use Sirius\Utils\Support\SiriusString;
 
@@ -44,6 +45,12 @@ final class SiriusServiceProvider extends ServiceProvider
         }
 
         if ($this->app->runningInConsole()) {
+            foreach (['install', 'update', 'status', 'uninstall'] as $operation) {
+                $key = 'sirius-utils:skills:' . $operation;
+                $this->app->bind($key, static fn (): SkillCommand => new SkillCommand($operation));
+                $this->commands([$key]);
+            }
+
             $this->publishes([
                 $root . '/config/sirius-utils.php' => config_path('sirius-utils.php'),
             ], 'sirius-utils-config');

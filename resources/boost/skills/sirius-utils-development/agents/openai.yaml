@@ -1,0 +1,4 @@
+interface:
+    display_name: "Sirius Utils Development"
+    short_description: "Use Sirius Utils helpers in Laravel apps"
+    default_prompt: "Use $sirius-utils-development to choose the installed Laravel helpers for this task and test the result."

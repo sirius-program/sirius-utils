@@ -170,3 +170,25 @@ Edit `config/sirius-utils.php` and the published translations under `lang/vendor
 | countries.api_key | null | REST_COUNTRIES_API_KEY |
 
 Configure `countries` in the published file. Valid responses are cached under `sirius-country-{CODE}` indefinitely by default. Set `ttl` to a positive number of seconds, `store` to a Laravel cache store or `enabled` to false to bypass caching. Each attempt has a 10-second `timeout` by default. Set `retries` to 0–3 extra attempts for connection failures and HTTP 5xx errors (default 2). Registration makes no external requests.
+
+## AI Agent Skill
+
+The package ships `sirius-utils-development` in `resources/boost/skills/`. Laravel Boost can discover it when `sirius/utils` is a direct dependency. Choose the package and skill in `php artisan boost:install` or run `php artisan boost:update` interactively in an existing Boost project. Composer never installs files into your agent directories.
+
+See the [AI Agent Skill guide](https://github.com/sirius-program/sirius-utils-docs#ai-agent-skill) for setup and troubleshooting. Without Boost, preview the standalone installer from your Laravel project root.
+
+```shell
+php artisan sirius-utils:skills:install --agent=codex --dry-run
+php artisan sirius-utils:skills:install --agent=codex
+php artisan sirius-utils:skills:status
+php artisan sirius-utils:skills:update --agent=codex
+php artisan sirius-utils:skills:uninstall --agent=codex --dry-run
+```
+
+Use `--agent=claude-code` for Claude Code or `--all` for both. Review conflicts before using `--force`. It backs up modified owned files under `.sirius-utils-backups/`. Keep backups private. The installer respects manual copies and Boost selections. Keep each standalone directory together with its hidden ownership manifest.
+
+### Maintaining the skill
+
+From the package checkout, run `composer skills:generate` after changing the public API. Review the generated sections and the surrounding examples. Run `composer skills:check` to validate the metadata, links, prompt fixtures and signatures without writing files. The package test script and CI include this check. The inventory covers public wrapper operations, input holders, global functions, the facade target and package macros. Constructors, service provider hooks, exception internals and internal implementation classes are excluded.
+
+To evaluate agent behavior, install the skill in a disposable Laravel project. Start a fresh conversation for each prompt in `tests/Fixtures/skill-prompts.json`. Give the agent only the prompt, observe skill selection and compare the response with the expected behavior. Record the agent, prompt, observed result and limitations separately from automated checks. Never send credentials or production data.

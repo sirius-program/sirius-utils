@@ -67,6 +67,8 @@
         "sort-packages": true
     },
     "scripts": {
+        "skills:generate": "@php tools/skills.php generate",
+        "skills:check": "@php tools/skills.php check",
         "lint": [
             "pint --parallel"
         ],
