@@ -176,7 +176,8 @@ final readonly class SiriusNumber extends Value
         $code = $region->currency($currency);
         $formatter = $region->formatter(NumberFormatter::CURRENCY);
         $formatter->setTextAttribute(NumberFormatter::CURRENCY_CODE, $code);
-        $decimal ??= (int) $formatter->getAttribute(NumberFormatter::FRACTION_DIGITS);
+        // Some ICU builds default IDR to whole rupiah. Keep sen for both display and spellout.
+        $decimal ??= $code === 'IDR' ? 2 : (int) $formatter->getAttribute(NumberFormatter::FRACTION_DIGITS);
         $display = $region->render($this->decimal(), $formatter, $decimal, money: true);
 
         return new self($this->getOriginal(), parent::value(), $display, $region, $code, $decimal);

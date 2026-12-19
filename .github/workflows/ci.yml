@@ -36,6 +36,11 @@ jobs:
                     coverage: none
                     tools: composer:v2
 
+            -   name: Report PHP and ICU currency defaults
+                run: |
+                    php -r '$f = new NumberFormatter("id_ID", NumberFormatter::CURRENCY);
+                        printf("PHP %s, ICU %s, IDR fraction digits %d\n", PHP_VERSION, INTL_ICU_VERSION, $f->getAttribute(NumberFormatter::FRACTION_DIGITS));'
+
             -   name: Install Aspell for Peck
                 run: sudo apt-get update && sudo apt-get install -y aspell aspell-en
 

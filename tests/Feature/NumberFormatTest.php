@@ -19,6 +19,19 @@ it('resolves locales and currencies independently in priority order', function (
         ->and($number->toCurrency('id_ID')->value())->toContain('€', '1.234,50');
 });
 
+it('keeps sen for IDR across locales unless precision is explicit', function (): void {
+    config(['sirius-utils.currency' => 'idr']);
+    $amount = sNumber('1.504');
+    $money = $amount->toCurrency('en_US');
+    $whole = $amount->toCurrency('id_ID', 'IDR', 0);
+
+    expect($money->value())->toContain('1.50')
+        ->and($money->spell()->value())->toBe('one rupiah and fifty sen')
+        ->and($whole->spell()->value())->toBe('dua rupiah')
+        ->and($whole->toDecimal())->toBe('1.504')
+        ->and($amount->toCurrency('id_ID', 'IDR', 3)->value())->toContain('1,504');
+});
+
 it('uses the configured fallback only for locales without a region', function (): void {
     config(['sirius-utils.fallback_currency' => 'EUR']);
     expect(sNumber(1)->toCurrency('en')->value())->toContain('€')

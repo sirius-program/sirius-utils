@@ -68,7 +68,7 @@ sNumber('2.50')->toCurrency('en_US')->spell()->value(); // "two dollars and fift
 
 Formatting keeps the underlying amount intact. Locale and currency arguments override package settings. The active app locale supplies the default locale. Currency defaults to the regional currency or the configured fallback for language-only locales.
 
-Indonesian spellout uses `nol` for zero and `koma` for the decimal separator across ICU versions. Currency amounts use major and minor units. Currency spellout supports USD and IDR in English and Indonesian. Run `php artisan vendor:publish --tag=sirius-utils-lang` to extend the translations. Missing words and amounts with more than two fractional places after rounding raise `ConversionException`.
+Indonesian spellout uses `nol` for zero and `koma` for the decimal separator across ICU versions. IDR defaults to two decimal places to preserve sen across ICU versions. Pass `decimal: 0` for whole rupiah. Currency spellout supports USD and IDR in English and Indonesian. Run `php artisan vendor:publish --tag=sirius-utils-lang` to extend the translations. Missing words and amounts with more than two fractional places after rounding raise `ConversionException`.
 
 ## Date and time helpers
 

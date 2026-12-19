@@ -26,7 +26,7 @@ protected function price(): Attribute
 }
 ```
 
-Use `toCurrency` for display. `spell` on that wrapper uses its currency and display precision. Plain Indonesian spellout uses nol and koma. English and Indonesian currency words cover USD and IDR. Unsupported translations or more than two significant fractional places after rounding raise ConversionException. See [configuration](configuration.md).
+Use `toCurrency` for display. IDR defaults to two decimals across ICU versions. Pass `decimal: 0` for whole rupiah. Other currencies default to Intl precision. `spell` on that wrapper uses its currency and display precision. Plain Indonesian spellout uses nol and koma. English and Indonesian currency words cover USD and IDR. Unsupported translations or more than two significant fractional places after rounding raise ConversionException. See [configuration](configuration.md).
 
 ```php
 // In a JsonResource::toArray method
