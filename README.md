@@ -138,11 +138,11 @@ Sirius::forgetCountry('ID'); // Removes sirius-country-ID
 
 Keep the package and documentation checkouts side by side as `sirius-utils/` and `sirius-utils-docs/`. Run `composer install` in each directory. The documentation project links the package through a Composer path repository. Keep the sibling directory available during builds and deployments.
 
-Install the Intl, Mbstring and OpenSSL extensions. Run `composer test` in each project. The package suite runs Pint, Larastan and Pest with Orchestra Testbench. No API credentials or phone library are required.
+Install the Intl, Mbstring and OpenSSL extensions. Run `composer test` in each project. The package suite runs Pint, Larastan, Rector and Pest with Orchestra Testbench. On Linux, install Aspell and its English dictionary for Peck. No API credentials or phone library are required.
 
 ## Migrating from Sirius Helpers
 
-The package conflicts with `sirius-program/sirius-helpers` because the global helpers share names. Keep the old application available until migration is verified. Back up data and migrate encrypted fields in a controlled environment using the original keys and decoder before retiring it. Never log plaintext. Do not switch production workloads until the new helpers are implemented and tested.
+The package conflicts with `sirius-program/sirius-helpers` because the global helpers share names. Keep the old application available until migration is verified. Back up data and migrate encrypted fields in a controlled environment using the original keys and decoder before retiring it. Never log plaintext. Verify round trips with representative records before switching traffic. Retain the backup until the new application can read the migrated data.
 
 The encryption and encoding helpers use versioned authenticated ciphertext and unpadded Base64URL for arbitrary bytes. Decode old URLs with the legacy mapping before re-encoding. Review call sites for immutable chains and Laravel Stringable results from toStr(). toNumber() returns a native int or float. toArr() returns a native PHP array.
 
@@ -159,7 +159,7 @@ php artisan vendor:publish --tag=sirius-utils-config
 php artisan vendor:publish --tag=sirius-utils-lang
 ```
 
-Edit `config/sirius-utils.php` and `lang/vendor/sirius-utils/{locale}/messages.php`. Unspecified nested configuration keys use package defaults. Rebuild the application configuration cache after changing environment settings.
+Edit `config/sirius-utils.php` and the published translations under `lang/vendor/sirius-utils/{language}/`. Currency unit names live in `currency.php`. Unspecified nested configuration keys use package defaults. Rebuild the application configuration cache after changing environment settings.
 
 | Setting | Default | Environment variable |
 | --- | --- | --- |
